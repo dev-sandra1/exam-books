@@ -9,7 +9,7 @@ class Book
         ],
         [
             "title" => "lulu",
-            "price" => 4.4
+            "price" => "4.4"
         ],
         [
             "title" => "nose",
@@ -17,10 +17,10 @@ class Book
         ]
     ];
 
-    public function searchBook(bool $price): ?array 
+    public function searchBook(float $price): ?array 
     {
         foreach($this->books as $book){
-            if($book["price"] == $price){
+            if((float)$book["price"] === (float)$price){
                 return $book;
             }
         }
@@ -28,3 +28,7 @@ class Book
         return null;
     }
 }
+
+$book = new Book();
+$found_book = $book->searchBook(price: 4.4);
+echo $found_book['title'];
